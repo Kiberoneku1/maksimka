@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 марта! 🌷 интерактивная открытка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fbc7d1 0%, #f8dbe7 40%, #fce2e9 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* конверт / карточка */
+        .card {
+            max-width: 680px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px 48px 48px 48px;
+            box-shadow: 0 30px 50px rgba(210, 110, 140, 0.25),
+                        0 0 0 2px #fff9 inset,
+                        0 0 0 5px #ffd9e5 inset;
+            padding: 30px 25px 40px 25px;
+            transition: all 0.3s ease;
+            animation: float 5s infinite alternate ease-in-out;
+            border: 1px solid #fff;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0.2deg); }
+            100% { transform: translateY(-12px) rotate(-0.2deg); }
+        }
+
+        /* заголовок с цветами */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            background: linear-gradient(130deg, #b34167, #d45a7a, #ed6b88);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 15px #ffb6c190, 0 0 0 #fff3;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 6px 6px #ffb0c7);
+        }
+
+        .sub {
+            font-size: 1.6rem;
+            color: #a53f63;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .sub span {
+            background: #ffffffcc;
+            padding: 6px 22px;
+            border-radius: 60px;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 5px 10px #f598b2;
+            border: 1px solid #ffeef4;
+        }
+
+        /* букет тюльпанов (интерактив) */
+        .flower-bouquet {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 18px;
+            margin: 30px 0 25px 0;
+            padding: 15px 0 5px 0;
+            flex-wrap: wrap;
+            cursor: pointer;
+        }
+
+        .flower {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 8px 12px #d4678780);
+        }
+
+        .flower:active {
+            transform: scale(0.95);
+        }
+
+        .flower-pot {
+            width: 50px;
+            height: 25px;
+            background: #fb9dae;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 6px 0 #bf6077, 0 8px 10px #c95f7b;
+            border: 1px solid #feb1c2;
+            margin-top: -5px;
+            z-index: 5;
+        }
+
+        .stem {
+            width: 10px;
+            height: 80px;
+            background: #96c93d;
+            background: linear-gradient(135deg, #6f9e37, #8bc34a);
+            border-radius: 20px;
+            box-shadow: inset -1px -2px 3px #43733c, 0 6px 0 #4a743e;
+            border: 1px solid #568b35;
+            margin-bottom: -2px;
+        }
+
+        .bud {
+            position: relative;
+            width: 50px;
+            height: 55px;
+            background: #fe83a2;
+            background: radial-gradient(circle at 30% 30%, #ffe3ed, #f35c84);
+            border-radius: 60% 60% 40% 40%;
+            transform: rotate(0deg);
+            box-shadow: 0 -6px 0 #ba3b62, 0 8px 16px #f481a4;
+            border: 1px solid #ffb7cb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bud::before {
+            content: "🌷";
+            position: absolute;
+            font-size: 2.8rem;
+            top: -22px;
+            filter: drop-shadow(0 6px 3px #b3426b);
+        }
+
+        /* разные цвета для цветочков */
+        .flower:nth-child(2) .bud {
+            background: radial-gradient(circle at 30% 30%, #ffe0f0, #f27da5);
+        }
+        .flower:nth-child(2) .bud::before {
+            content: "🌹";
+            font-size: 2.5rem;
+            top: -18px;
+        }
+        .flower:nth-child(3) .bud {
+            background: radial-gradient(circle at 30% 30%, #fde2f1, #f58bb0);
+        }
+        .flower:nth-child(3) .bud::before {
+            content: "🌸";
+            font-size: 2.7rem;
+            top: -22px;
+        }
+        .flower:nth-child(4) .bud {
+            background: radial-gradient(circle at 30% 30%, #ffe1ea, #f36492);
+        }
+        .flower:nth-child(4) .bud::before {
+            content: "🌼";
+            font-size: 2.7rem;
+            top: -18px;
+        }
+        .flower:nth-child(5) .bud {
+            background: radial-gradient(circle at 30% 30%, #ffeaf4, #fe7da7);
+        }
+        .flower:nth-child(5) .bud::before {
+            content: "🌺";
+            font-size: 2.6rem;
+            top: -20px;
+        }
+
+        /* текст пожелания */
+        .message {
+            background: #fff6f9f5;
+            border-radius: 80px 80px 40px 40px;
+            padding: 28px 24px;
+            margin: 25px 0 30px 0;
+            border: 3px dotted #feb6cb;
+            box-shadow: 0 20px 30px #eda3bd4d, inset 0 0 20px #ffcedf;
+            line-height: 1.7;
+            font-size: 1.35rem;
+            color: #712d4b;
+            font-weight: 500;
+            text-align: center;
+            word-break: break-word;
+            transition: 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .message:hover {
+            background: #ffffff;
+            box-shadow: 0 25px 35px #e684a9;
+        }
+
+        .heart-animation {
+            display: inline-block;
+            animation: pulse 1s infinite alternate;
+            font-size: 1.9rem;
+            vertical-align: middle;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.25); filter: drop-shadow(0 0 6px red); }
+        }
+
+        /* кнопки-интерактив */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0 10px 0;
+        }
+
+        .btn {
+            background: #ffe7f0;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 32px;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: #a13159;
+            box-shadow: 0 8px 0 #c26381, 0 12px 20px #db8aa8;
+            cursor: pointer;
+            transition: 0.1s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .btn:active {
+            transform: translateY(7px);
+            box-shadow: 0 2px 0 #b55377, 0 8px 16px #d98dab;
+        }
+
+        .btn i {
+            font-size: 1.7rem;
+            line-height: 1;
+        }
+
+        /* падающие лепестки (интерактивный фон) */
+        .petal-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .petal {
+            position: absolute;
+            background: #ffb5cf;
+            border-radius: 100% 20% 100% 20%;
+            width: 20px;
+            height: 24px;
+            transform: rotate(20deg);
+            opacity: 0.6;
+            filter: drop-shadow(0 0 6px #ff9ebe);
+            animation: fall linear infinite;
+            pointer-events: none;
+            border: 1px solid #ffeef4;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: rotate(0deg) translateX(0); opacity: 0.9; }
+            100% { top: 110%; transform: rotate(360deg) translateX(80px); opacity: 0.2; }
+        }
+
+        /* скрытое сердечко по клику */
+        .click-message {
+            background: #ffdae9;
+            border-radius: 50px;
+            padding: 12px 25px;
+            color: #a53860;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 15px auto 0 auto;
+            display: inline-block;
+            box-shadow: 0 4px 0 #b34d72;
+            transition: 0.2s;
+            border: 2px solid white;
+            cursor: pointer;
+        }
+
+        .click-message:active {
+            transform: scale(0.97);
+        }
+
+        .footer-note {
+            font-size: 1.15rem;
+            color: #a73e63;
+            margin-top: 25px;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #ffedf3cc;
+            border-radius: 60px;
+            padding: 12px 22px;
+            backdrop-filter: blur(2px);
+            border: 1px solid #ffb7cc;
+        }
+
+        /* адаптация */
+        @media (max-width: 460px) {
+            .card { padding: 20px; }
+            .header h1 { font-size: 2.4rem; }
+            .sub { font-size: 1.3rem; }
+            .message { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- падающие лепестки генерируются js, но добавим и пару сразу -->
+    <div class="petal-field" id="petal-field"></div>
+
+    <div class="card" id="mainCard">
+        <div class="header">
+            <h1>🌸 8 марта 🌸</h1>
+            <div class="sub">
+                <span>для прекрасных</span>
+                <span class="heart-animation">❤️</span>
+                <span>женщин</span>
+            </div>
+        </div>
+
+        <!-- интерактивный букет: каждый цветок можно подвигать (событие) -->
+        <div class="flower-bouquet" id="bouquet">
+            <div class="flower" id="flower1">
+                <div class="bud"></div>
+                <div class="stem"></div>
+                <div class="flower-pot"></div>
+            </div>
+            <div class="flower" id="flower2">
+                <div class="bud"></div>
+                <div class="stem"></div>
+                <div class="flower-pot"></div>
+            </div>
+            <div class="flower" id="flower3">
+                <div class="bud"></div>
+                <div class="stem"></div>
+                <div class="flower-pot"></div>
+            </div>
+            <div class="flower" id="flower4">
+                <div class="bud"></div>
+                <div class="stem"></div>
+                <div class="flower-pot"></div>
+            </div>
+            <div class="flower" id="flower5">
+                <div class="bud"></div>
+                <div class="stem"></div>
+                <div class="flower-pot"></div>
+            </div>
+        </div>
+
+        <!-- основное поздравление с возможностью менять текст -->
+        <div class="message" id="greetingMessage">
+            🌷 С 8 Марта! 🌷<br>
+            Пусть каждый день дарит нежность, радость и вдохновение. <br>
+            Оставайтесь такой же прекрасной, как весна!
+            <span class="heart-animation">💗</span>
+        </div>
+
+        <!-- кнопки интерактива -->
+        <div class="actions">
+            <button class="btn" id="surpriseBtn"><i>✨</i> Ещё нежнее</button>
+            <button class="btn" id="confettiBtn"><i>🌸</i> Весеннее настроение</button>
+        </div>
+
+        <!-- кликабельное сердце-сюрприз -->
+        <div class="click-message" id="heartClick">
+            💖 нажми за любовь 💖
+        </div>
+
+        <div class="footer-note">
+            <span>🌿</span> с самыми тёплыми пожеланиями <span>🌿</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ********** 1. Падающие лепестки (интерактивный фон) **********
+            const petalField = document.getElementById('petal-field');
+            const petalCount = 25; // количество лепестков
+
+            for (let i = 0; i < petalCount; i++) {
+                createPetal();
+            }
+
+            function createPetal() {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                // случайные размеры и оттенки
+                const size = 12 + Math.floor(Math.random() * 20);
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = 8 + Math.random() * 12; // от 8 до 20 сек
+                const opacity = 0.4 + Math.random() * 0.5;
+                const colorHue = 320 + Math.floor(Math.random() * 30); // розовые тона
+
+                petal.style.width = size + 'px';
+                petal.style.height = (size * 1.2) + 'px';
+                petal.style.left = left + '%';
+                petal.style.animationDelay = delay + 's';
+                petal.style.animationDuration = duration + 's';
+                petal.style.background = `hsl(${colorHue}, 80%, 80%)`;
+                petal.style.opacity = opacity;
+                petal.style.border = '1px solid #ffe2f0';
+                petalField.appendChild(petal);
+            }
+
+            // периодически добавлять новые лепестки (чтобы бесконечно)
+            setInterval(() => {
+                if (document.hasFocus()) { // чуть-чуть интерактивности: только если вкладка активна
+                    createPetal();
+                }
+            }, 3000);
+
+            // ********** 2. Интерактивный букет – трясем цветочки при клике **********
+            const flowers = document.querySelectorAll('.flower');
+            flowers.forEach((flower, index) => {
+                flower.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    // анимация покачивания
+                    this.style.transform = 'rotate(5deg) scale(1.1)';
+                    setTimeout(() => {
+                        this.style.transform = 'rotate(-5deg) scale(1.05)';
+                    }, 100);
+                    setTimeout(() => {
+                        this.style.transform = 'rotate(3deg) scale(1.02)';
+                    }, 200);
+                    setTimeout(() => {
+                        this.style.transform = 'rotate(0deg) scale(1)';
+                    }, 300);
+
+                    // добавим маленькое сердечко возле цветка
+                    const heartSpan = document.createElement('span');
+                    heartSpan.innerHTML = '💗';
+                    heartSpan.style.position = 'absolute';
+                    heartSpan.style.fontSize = '2rem';
+                    heartSpan.style.left = '50%';
+                    heartSpan.style.top = '-30px';
+                    heartSpan.style.transform = 'translateX(-50%)';
+                    heartSpan.style.pointerEvents = 'none';
+                    heartSpan.style.animation = 'pulse 0.8s ease-out forwards';
+                    this.style.position = 'relative';
+                    this.appendChild(heartSpan);
+                    setTimeout(() => {
+                        heartSpan.remove();
+                    }, 800);
+                });
+            });
+
+            // ********** 3. Кнопка "Ещё нежнее" — меняет текст поздравления **********
+            const surpriseBtn = document.getElementById('surpriseBtn');
+            const greeting = document.getElementById('greetingMessage');
+            const messages = [
+                '🌷 С 8 Марта! Пусть сбываются мечты, а глаза сияют радостью! 💐',
+                '🌸 Нежности, как лепестки роз, и счастья без края. С праздником! 🌺',
+                '💕 Очарования, весенней свежести и море улыбок! С 8 Марта! 💕',
+                '🌼 Пусть каждый день будет таким же прекрасным, как Вы! 💖',
+                '✨ Сияйте ярко, любите глубоко, будьте счастливы каждый миг! ✨'
+            ];
+            let msgIndex = 0;
+            surpriseBtn.addEventListener('click', () => {
+                // новый текст
+                greeting.innerText = messages[msgIndex % messages.length] + ' 🌷';
+                msgIndex++;
+                // добавим эффект встряски
+                greeting.style.transform = 'scale(1.02)';
+                greeting.style.background = '#fff0f7';
+                setTimeout(() => {
+                    greeting.style.transform = 'scale(1)';
+                    greeting.style.background = '#fff6f9f5';
+                }, 300);
+
+                // одновременно появление лепестков
+                for (let i=0; i<4; i++) {
+                    createPetal();
+                }
+            });
+
+            // ********** 4. Кнопка "Весеннее настроение" – конфетти / сердечки **********
+            const confettiBtn = document.getElementById('confettiBtn');
+            confettiBtn.addEventListener('click', () => {
+                // создаём облако конфетти (сердечки)
+                for (let i = 0; i < 16; i++) {
+                    launchConfettiHeart();
+                }
+                // и поменяем фон карточки слегка
+                document.querySelector('.card').style.background = '#ffeef5dd';
+                setTimeout(() => {
+                    document.querySelector('.card').style.background = 'rgba(255, 255, 255, 0.75)';
+                }, 400);
+            });
+
+            function launchConfettiHeart() {
+                const heart = document.createElement('div');
+                heart.innerHTML = ['🌸','💗','🌷','💖','✨','🌺'][Math.floor(Math.random() * 6)];
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = '-20px';
+                heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+                heart.style.zIndex = 9999;
+                heart.style.pointerEvents = 'none';
+                heart.style.filter = 'drop-shadow(0 0 8px hotpink)';
+                heart.style.animation = `fall ${3 + Math.random() * 4}s linear forwards`;
+                document.body.appendChild(heart);
+                setTimeout(() => {
+                    heart.remove();
+                }, 7000);
+            }
+
+            // ********** 5. Клик по сердцу "нажми за любовь" **********
+            const heartClick = document.getElementById('heartClick');
+            heartClick.addEventListener('click', (e) => {
+                e.stopPropagation();
+                // вылетает много сердечек
+                for (let i=0; i<12; i++) {
+                    setTimeout(() => {
+                        launchConfettiHeart();
+                    }, i * 70);
+                }
+                // меняем текст кнопки
+                heartClick.innerText = '💕 спасибо, вы чудо! 💕';
+                heartClick.style.background = '#ffc0d9';
+                heartClick.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    heartClick.innerText = '💖 нажми за любовь 💖';
+                    heartClick.style.background = '#ffdae9';
+                    heartClick.style.transform = 'scale(1)';
+                }, 2000);
+            });
+
+            // ********** 6. Дополнительная магия: двойной клик по карточке меняет фон лепестков **********
+            const card = document.getElementById('mainCard');
+            card.addEventListener('dblclick', () => {
+                document.body.style.background = 'linear-gradient(145deg, #fbcdd9, #fbdde8, #ffe3f0)';
+                setTimeout(() => {
+                    document.body.style.background = 'linear-gradient(145deg, #fbc7d1 0%, #f8dbe7 40%, #fce2e9 100%)';
+                }, 1000);
+                // спавним лепестки
+                for (let i=0; i<8; i++) createPetal();
+            });
+
+            // ********** 7. Анимация на букет при наведении **********
+            let rot = 0;
+            setInterval(() => {
+                // лёгкое шевеление некоторых цветов (если неактивны)
+                if (Math.random() > 0.7) {
+                    const randomFlower = flowers[Math.floor(Math.random() * flowers.length)];
+                    randomFlower.style.transform = 'rotate(2deg) scale(1.01)';
+                    setTimeout(() => {
+                        randomFlower.style.transform = '';
+                    }, 400);
+                }
+            }, 2200);
+
+        })();
+    </script>
+
+    <!-- дополнительный стиль для анимации падения, определённой ранее, и чтобы сердечки исчезали -->
+    <style>
+        .flower { transition: transform 0.15s ease; cursor: pointer; }
+        .message { transition: all 0.2s; }
+        @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.5); opacity: 0; } }
+        /* убираем наложение у сердечек */
+        .flower span { position: absolute; }
+    </style>
+</body>
+</html>
